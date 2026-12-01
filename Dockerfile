@@ -15,4 +15,4 @@ ENV PORT=8080 \
 EXPOSE 8080
 
 ENTRYPOINT []
-CMD ["sh", "-c", "exec llama-server -m /models/qwen2.5-3b-instruct-q4_k_m.gguf --host 0.0.0.0 --port ${PORT:-8080} -c ${CTX_SIZE:-4096} -t ${THREADS:-4} --parallel 1 ${LLM_API_KEY:+--api-key $LLM_API_KEY}"]
+CMD ["sh", "-c", "exec /app/llama-server -m /models/qwen2.5-3b-instruct-q4_k_m.gguf --host 0.0.0.0 --port ${PORT:-8080} -c ${CTX_SIZE:-4096} -t ${THREADS:-4} --parallel 1 ${LLM_API_KEY:+--api-key $LLM_API_KEY}"]
