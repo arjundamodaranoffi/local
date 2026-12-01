@@ -1,8 +1,9 @@
 FROM ghcr.io/ggml-org/llama.cpp:server
 
-WORKDIR /models
+WORKDIR /app
 
-RUN apt-get update && \
+RUN mkdir -p /models && \
+    apt-get update && \
     apt-get install -y --no-install-recommends curl ca-certificates && \
     rm -rf /var/lib/apt/lists/* && \
     curl -fL -o /models/qwen2.5-3b-instruct-q4_k_m.gguf \
@@ -10,7 +11,8 @@ RUN apt-get update && \
 
 ENV PORT=8080 \
     THREADS=4 \
-    CTX_SIZE=4096
+    CTX_SIZE=4096 \
+    LD_LIBRARY_PATH=/app
 
 EXPOSE 8080
 
